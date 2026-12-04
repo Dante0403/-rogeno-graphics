@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import IntroAnimation from './IntroAnimation';
 
 import {
   ArrowUpRight,
@@ -623,6 +624,7 @@ function App() {
 
   return (
     <div className="app">
+         <IntroAnimation />
 
       {/* CUSTOM CURSOR */}
       <div className="custom-cursor" aria-hidden="true">

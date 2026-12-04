@@ -1,0 +1,366 @@
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: #080808;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.playground-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ROGENO CUTE ALIEN */
+
+.playground-mascot {
+  position: absolute;
+  z-index: 5;
+  width: 150px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ALIEN BODY */
+
+.alien-body {
+  position: relative;
+  width: 112px;
+  height: 130px;
+  background: linear-gradient(
+    145deg,
+    #ff4149,
+    #ed252e 55%,
+    #a9141c
+  );
+  border: 3px solid #252525;
+  border-radius: 48% 48% 43% 43%;
+  box-shadow:
+    inset -10px -12px 20px rgba(0,0,0,0.2),
+    0 15px 35px rgba(237,37,46,0.3);
+  z-index: 3;
+}
+
+/* ANTENNA */
+
+.alien-antenna {
+  position: absolute;
+  width: 5px;
+  height: 27px;
+  background: #777;
+  top: 0;
+  left: 73px;
+  border-radius: 5px;
+  z-index: 1;
+}
+
+.alien-antenna span {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #ff454d;
+  border: 3px solid #252525;
+  border-radius: 50%;
+  top: -9px;
+  left: -5px;
+  box-shadow: 0 0 12px rgba(237,37,46,0.7);
+}
+
+/* EYES */
+
+.alien-eye {
+  position: absolute;
+  top: 39px;
+  width: 29px;
+  height: 37px;
+  background: #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #252525;
+}
+
+.alien-eye-left {
+  left: 20px;
+}
+
+.alien-eye-right {
+  right: 20px;
+}
+
+.alien-eye span {
+  position: absolute;
+  width: 13px;
+  height: 19px;
+  background: #171717;
+  border-radius: 50%;
+  top: 9px;
+  left: 8px;
+}
+
+.alien-eye span::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  top: 3px;
+  left: 2px;
+}
+
+/* CHEEKS */
+
+.alien-cheek {
+  position: absolute;
+  width: 13px;
+  height: 7px;
+  background: #ff9297;
+  border-radius: 50%;
+  top: 83px;
+}
+
+.alien-cheek-left {
+  left: 9px;
+}
+
+.alien-cheek-right {
+  right: 9px;
+}
+
+/* SMILE */
+
+.alien-mouth {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  border-bottom: 3px solid #252525;
+  border-radius: 50%;
+  top: 86px;
+  left: 44px;
+}
+
+/* BELLY */
+
+.alien-belly {
+  position: absolute;
+  width: 48px;
+  height: 25px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  bottom: 10px;
+  left: 29px;
+}
+
+/* ARMS */
+
+.alien-arm {
+  position: absolute;
+  width: 23px;
+  height: 49px;
+  background: #d91d27;
+  border: 3px solid #252525;
+  border-radius: 20px;
+  top: 83px;
+  z-index: 2;
+}
+
+.alien-arm-left {
+  left: 5px;
+  transform: rotate(25deg);
+}
+
+.alien-arm-right {
+  right: 5px;
+  transform: rotate(-25deg);
+}
+
+/* FEET */
+
+.alien-foot {
+  position: absolute;
+  width: 34px;
+  height: 20px;
+  background: #a9141c;
+  border: 3px solid #252525;
+  border-radius: 50%;
+  bottom: 8px;
+  z-index: 2;
+}
+
+.alien-foot-left {
+  left: 34px;
+}
+
+.alien-foot-right {
+  right: 34px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .playground-mascot {
+    transform-origin: center;
+    scale: 0.85;
+  }
+}
+/* LOGO */
+
+.playground-logo {
+  position: absolute;
+  z-index: 3;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(45px, 9vw, 100px);
+  font-weight: 800;
+  letter-spacing: -5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.playground-logo span {
+  color: #ed252e;
+}
+
+.playground-logo small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 9px;
+  margin-top: 8px;
+  color: #999;
+}
+
+/* MESSAGE */
+
+.playground-message {
+  position: absolute;
+  bottom: 13%;
+  color: #888;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .playground-mascot {
+    width: 85px;
+    height: 105px;
+  }
+
+  .playground-logo {
+    letter-spacing: -2px;
+  }
+
+  .playground-logo small {
+    letter-spacing: 6px;
+  }
+
+  .playground-message {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-message {
+    animation: none;
+  }
+}
+/* =================================
+   ROGENO ALIEN - LIFE ANIMATIONS
+================================= */
+
+/* Gentle body bounce */
+.alien-body {
+  animation: alienBounce 1.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes alienBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+/* Blinking eyes */
+.alien-eye {
+  animation: alienBlink 4s infinite;
+  transform-origin: center;
+}
+
+@keyframes alienBlink {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.08);
+  }
+}
+
+/* Antenna glow */
+.alien-antenna span {
+  animation: antennaGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes antennaGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(237,37,46,0.4);
+  }
+  50% {
+    transform: scale(1.25);
+    box-shadow: 0 0 20px rgba(237,37,46,0.9);
+  }
+}
+
+/* Arms movement */
+.alien-arm {
+  transform-origin: center top;
+}
+
+/* Foot movement */
+.alien-foot-left {
+  animation: leftFoot 0.6s ease-in-out infinite alternate;
+}
+
+.alien-foot-right {
+  animation: rightFoot 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes leftFoot {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@keyframes rightFoot {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(0); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .alien-body,
+  .alien-eye,
+  .alien-antenna span,
+  .alien-arm,
+  .alien-foot {
+    animation: none;
+  }
+}
