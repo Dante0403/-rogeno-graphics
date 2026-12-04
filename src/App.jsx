@@ -638,6 +638,18 @@ function App() {
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
+      
+      {/* DESKTOP EXPERIENCE NOTICE */}
+<div className="desktop-experience-notice">
+  <span className="desktop-notice-dot" />
+  <div>
+    <strong>BEST EXPERIENCED ON DESKTOP</strong>
+    <p>
+      Explore Rogeno Graphics on a larger screen
+      for the full creative experience.
+    </p>
+  </div>
+</div>
 
       {/* LOGIN SUCCESS ANIMATION */}
       {loginSuccess && (

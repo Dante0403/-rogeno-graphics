@@ -2007,3 +2007,55 @@ footer p {
   border-color: #0a66c2;
   background: rgba(10, 102, 194, 0.12);
 }
+/* =================================
+   DESKTOP EXPERIENCE NOTICE
+================================= */
+
+.desktop-experience-notice {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-experience-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px 20px;
+
+    background: #151515;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    position: relative;
+    z-index: 100;
+
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .desktop-notice-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+
+    border-radius: 50%;
+    background: #ed252e;
+
+    box-shadow: 0 0 12px rgba(237, 37, 46, 0.7);
+  }
+
+  .desktop-experience-notice strong {
+    display: block;
+    color: #f4f2ed;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+
+  .desktop-experience-notice p {
+    margin: 4px 0 0;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
