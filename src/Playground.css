@@ -1,0 +1,799 @@
+/* ========================================
+   ROGENO CREATIVE LAB
+   BLACK / RED / WHITE
+======================================== */
+
+.playground-section {
+  padding: 130px 7%;
+  background: #080808;
+  color: #F5F5F5;
+  overflow: hidden;
+}
+
+.playground-container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.playground-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 55px;
+}
+
+.eyebrow,
+.experiment-caption {
+  color: #888888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.playground-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px, 7vw, 88px);
+  line-height: 1;
+  letter-spacing: -5px;
+  margin: 22px 0;
+  font-weight: 700;
+}
+
+.playground-heading h2 span {
+  color: #E52525;
+}
+
+.playground-intro {
+  color: #929292;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* TOP BAR */
+
+.playground-topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 19px 23px;
+  border: 1px solid #292929;
+  border-bottom: none;
+  background: #111111;
+  color: #888888;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.playground-topbar span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.playground-topbar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E52525;
+  box-shadow: 0 0 12px #E52525;
+}
+
+
+/* MAIN STAGE */
+
+.playground-stage {
+  min-height: 540px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* IMPORTANT: Keep the canvas BLACK */
+  background:
+    radial-gradient(
+      ellipse at center,
+      #171010 0%,
+      #0D0D0D 48%,
+      #080808 100%
+    );
+
+  border: 1px solid #292929;
+
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+
+/* GRID */
+
+.playground-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.17;
+
+  background-image:
+    linear-gradient(#ffffff0c 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0c 1px, transparent 1px);
+
+  background-size: 50px 50px;
+}
+
+
+/* CURSOR GLOW */
+
+.playground-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      300px circle at var(--mouse-x) var(--mouse-y),
+      #E5252518,
+      transparent 75%
+    );
+}
+
+
+/* PARTICLES */
+
+.particle-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* SUBTLE RED GLOW */
+
+.stage-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+
+  background: #E5252510;
+
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+
+.playground-visual {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 450px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* CORNER DETAILS */
+
+.stage-corner {
+  position: absolute;
+  z-index: 3;
+  color: #686868;
+  font-size: 18px;
+}
+
+.stage-corner-tl {
+  top: 20px;
+  left: 23px;
+}
+
+.stage-corner-tr {
+  top: 20px;
+  right: 23px;
+}
+
+.stage-corner-bl {
+  bottom: 20px;
+  left: 23px;
+}
+
+.stage-corner-br {
+  bottom: 20px;
+  right: 23px;
+}
+
+.stage-coordinate {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #686868;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+
+/* ========================================
+   TYPE EXPERIMENT
+======================================== */
+
+.type-art {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.type-small {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #999999;
+  margin-bottom: 20px;
+}
+
+.type-art h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(75px, 13vw, 175px);
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -12px;
+  text-align: center;
+  color: #F5F5F5;
+  cursor: default;
+  will-change: transform;
+}
+
+.type-art h3 span {
+  color: #E52525;
+}
+
+.type-index {
+  color: #777777;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 40px;
+}
+
+
+/* ========================================
+   COLOR EXPERIMENT
+======================================== */
+
+.color-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.color-orb {
+  width: clamp(170px, 25vw, 270px);
+  height: clamp(170px, 25vw, 270px);
+
+  border-radius: 38% 62% 60% 40% / 40% 45% 55% 60%;
+
+  margin: 30px 0;
+
+  box-shadow:
+    0 0 50px #E5252520,
+    inset -15px -15px 40px #00000030,
+    inset 10px 10px 30px #ffffff30;
+
+  filter: saturate(1.2);
+}
+
+.color-palette {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.palette-swatch {
+  width: 45px;
+  height: 45px;
+  border: 2px solid #ffffff30;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.palette-swatch:hover {
+  transform: scale(1.2);
+  border-color: #FFFFFF;
+}
+
+.color-copy-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888888;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-top: 20px;
+}
+
+
+/* ========================================
+   MOTION EXPERIMENT
+======================================== */
+
+.motion-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.motion-object {
+  width: 160px;
+  height: 160px;
+  margin: 35px 0;
+
+  /* Red motion object, NOT the whole canvas */
+  background: linear-gradient(
+    135deg,
+    #FF3030,
+    #B91C1C
+  );
+
+  box-shadow:
+    0 0 70px #E5252540,
+    inset -15px -15px 30px #00000030,
+    inset 10px 10px 30px #ffffff30;
+
+  cursor: grab;
+  touch-action: none;
+}
+
+.motion-object:active {
+  cursor: grabbing;
+}
+
+.motion-object.circle {
+  border-radius: 50%;
+}
+
+.motion-object.square {
+  border-radius: 12px;
+}
+
+.motion-object.diamond {
+  border-radius: 12px;
+  transform: rotate(45deg);
+}
+
+.motion-hint {
+  color: #999999;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.shape-change {
+  margin-top: 20px;
+  background: transparent;
+  border: 1px solid #454545;
+  color: #E52525;
+  padding: 12px 20px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.shape-change:hover {
+  background: #E52525;
+  color: #080808;
+}
+
+
+/* ========================================
+   CONTROLS
+======================================== */
+
+.playground-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #292929;
+  border-top: none;
+  background: #111111;
+}
+
+.mode-controls,
+.action-controls {
+  display: flex;
+  align-items: center;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 23px 30px;
+  border: none;
+  border-right: 1px solid #292929;
+  background: transparent;
+  color: #777777;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mode-btn span {
+  font-size: 9px;
+  color: #555555;
+}
+
+.mode-btn.active {
+  color: #E52525;
+  background: #1A1010;
+}
+
+.mode-btn:hover {
+  color: #E52525;
+}
+
+.shuffle-btn,
+.reset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background: transparent;
+  border: 1px solid #414141;
+  color: #F5F5F5;
+
+  padding: 13px 19px;
+  font-size: 9px;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.shuffle-btn:hover,
+.reset-btn:hover {
+  background: #E52525;
+  color: #080808;
+  border-color: #E52525;
+}
+
+.reset-btn {
+  padding: 13px;
+  margin-right: 10px;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.playground-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5px;
+
+  color: #777777;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.playground-footer span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* ========================================
+   MEME STUDIO
+======================================== */
+
+.art-mode {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 0;
+}
+
+.MEME-heading {
+  text-align: center;
+}
+
+.MEME-heading h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 0.9;
+  letter-spacing: -3px;
+  margin: 15px 0;
+  color: #F5F5F5;
+}
+
+.MEME-heading h3 span {
+  color: #E52525;
+}
+
+.art-caption {
+  color: #777777;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+.meme-studio {
+  width: min(360px, 90%);
+  margin: 25px auto 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.meme-filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.meme-filters button {
+  background: rgba(255, 255, 255, 0.06);
+  color: #F5F5F5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.meme-filters button.selected,
+.meme-filters button:hover {
+  background: #E52525;
+  color: #FFFFFF;
+  border-color: #E52525;
+}
+
+.meme-card {
+  position: relative;
+  min-height: 360px;
+  border-radius: 12px;
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.meme-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.meme-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 160px;
+}
+
+.meme-illustration span {
+  font-size: 105px;
+  line-height: 1;
+  filter: drop-shadow(0 12px 8px rgba(0, 0, 0, 0.12));
+  animation: memeFloat 3s ease-in-out infinite;
+}
+
+@keyframes memeFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.meme-card-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.meme-card-bottom > span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.meme-card-bottom h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(30px, 5vw, 43px);
+  font-weight: 800;
+  line-height: 0.95;
+  margin: 12px 0;
+  letter-spacing: -2px;
+}
+
+.meme-card-bottom p {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.meme-watermark {
+  position: absolute;
+  right: 17px;
+  bottom: 16px;
+  font-size: 10px;
+  font-weight: 900;
+  opacity: 0.5;
+}
+
+.meme-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+
+  color: #999999;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.meme-navigation button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #E52525;
+
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: 0.25s;
+}
+
+.meme-navigation button:hover {
+  background: #E52525;
+  color: #FFFFFF;
+}
+
+
+/* ========================================
+   RG SCENE
+======================================== */
+
+.rg-scene {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  background: #080808;
+  cursor: grab;
+}
+
+.rg-scene canvas {
+  display: block;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .playground-section {
+    padding: 85px 5%;
+  }
+
+  .playground-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .playground-heading h2 {
+    font-size: clamp(42px, 10vw, 70px);
+    letter-spacing: -3px;
+  }
+
+  .playground-topbar {
+    font-size: 7px;
+    padding: 15px 10px;
+    gap: 10px;
+  }
+
+  .playground-stage {
+    min-height: 450px;
+  }
+
+  .playground-visual {
+    min-height: 400px;
+  }
+
+  .type-art h3 {
+    font-size: clamp(65px, 13vw, 100px);
+    letter-spacing: -5px;
+  }
+
+  .type-small {
+    font-size: 9px;
+  }
+
+  .playground-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mode-controls {
+    width: 100%;
+  }
+
+  .mode-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 20px 8px;
+    gap: 6px;
+    font-size: 9px;
+  }
+
+  .action-controls {
+    justify-content: flex-end;
+    padding: 12px;
+    border-top: 1px solid #292929;
+  }
+
+  .stage-coordinate {
+    font-size: 7px;
+    white-space: nowrap;
+  }
+
+  .playground-footer {
+    font-size: 8px;
+  }
+}
+
+
+@media (max-width: 420px) {
+
+  .playground-topbar span:last-child {
+    display: none;
+  }
+
+  .type-art h3 {
+    font-size: 62px;
+    letter-spacing: -4px;
+  }
+
+  .motion-object {
+    width: 125px;
+    height: 125px;
+  }
+
+}

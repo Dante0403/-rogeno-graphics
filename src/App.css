@@ -656,6 +656,12 @@ footer p {
   background: rgba(237, 37, 46, 0.12);
 }
 
+.pinterest-icon:hover {
+  color: #E60023;
+  border-color: #E60023;
+  background: rgba(230, 0, 35, 0.12);
+}
+
 /* ADMIN */
 
 .admin-section {
@@ -2058,4 +2064,9 @@ footer p {
     font-size: 11px;
     line-height: 1.5;
   }
+}
+.pinterest-icon:hover {
+  color: #E60023;
+  border-color: #E60023;
+  background: rgba(230, 0, 35, 0.12);
 }

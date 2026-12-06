@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import IntroAnimation from './IntroAnimation';
+import RGScene from './RGScene';
+import Playground from './Playground';
+import { FaPinterestP } from 'react-icons/fa';
 
 import {
   ArrowUpRight,
@@ -694,6 +697,9 @@ function App() {
           <a href="#work" onClick={() => setMenuOpen(false)}>
             My Work
           </a>
+          <a href="#rogeno-lab" onClick={() => setMenuOpen(false)}>
+  Rogeno Lab
+</a>
 
           <a href="#about" onClick={() => setMenuOpen(false)}>
             About
@@ -1429,6 +1435,11 @@ function App() {
           </AnimatePresence>
         </section>
 
+               {/* ROGENO LAB - INTERACTIVE 3D EXPERIENCE */}
+        <RGScene />
+
+        {/* INTERACTIVE EXPERIMENTS */}
+        <Playground />
         {/* ABOUT SECTION */}
         <motion.section
           className="about-section"
@@ -1510,61 +1521,92 @@ function App() {
         </p>
 
         <div className="social-links">
-          {/* INSTAGRAM */}
-          <motion.a
-            href="https://www.instagram.com/rogeno_graphics?utm_source=qr&jplx=MTAxYnhkbDRtbmlkZA=="
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            title="Instagram"
-            className="social-icon instagram-icon"
-            whileHover={{ scale: 1.2, rotate: -8 }}
-            whileTap={{ scale: 0.9 }}
-          >
-           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-  <rect x="3" y="3" width="18" height="18" rx="5" />
-  <circle cx="12" cy="12" r="4" />
-  <circle cx="18" cy="6" r="1" fill="currentColor" />
-</svg>
-          </motion.a>
 
-          <motion.a
-  href="https://www.linkedin.com/in/rajat-bhandare-3b53a029a?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="LinkedIn"
-  title="LinkedIn"
-  className="social-icon linkedin-icon"
-  whileHover={{ scale: 1.2, rotate: 8 }}
-  whileTap={{ scale: 0.9 }}
->
-  <svg
-    width="21"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    xmlns="http://www.w3.org/2000/svg"
+  {/* INSTAGRAM */}
+  <motion.a
+    href="https://www.instagram.com/rogeno_graphics?utm_source=qr&jplx=MTAxYnhkbDRtbmlkZA=="
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    title="Instagram"
+    className="social-icon instagram-icon"
+    whileHover={{ scale: 1.2, rotate: -8 }}
+    whileTap={{ scale: 0.9 }}
   >
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM3.555 20.452h3.564V9H3.555v11.452Z"/>
-  </svg>
-</motion.a>
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="18" cy="6" r="1" fill="currentColor" />
+    </svg>
+  </motion.a>
 
-          {/* YOUTUBE */}
-          <motion.a
-            href="https://www.youtube.com/@RajatMusicVerse"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="YouTube"
-            title="YouTube"
-            className="social-icon youtube-icon"
-            whileHover={{ scale: 1.2, rotate: 8 }}
-            whileTap={{ scale: 0.9 }}
-          >
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
-  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
-</svg>
-          </motion.a>
-        </div>
+  {/* PINTEREST */}
+  <motion.a
+    href="https://pin.it/1XCOjDWDY"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Pinterest"
+    title="Pinterest"
+    className="social-icon pinterest-icon"
+    whileHover={{ scale: 1.2, rotate: -8 }}
+    whileTap={{ scale: 0.9 }}
+  >
+    <FaPinterestP size={19} />
+  </motion.a>
+
+  {/* LINKEDIN */}
+  <motion.a
+    href="https://www.linkedin.com/in/rajat-bhandare-3b53a029a?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LinkedIn"
+    title="LinkedIn"
+    className="social-icon linkedin-icon"
+    whileHover={{ scale: 1.2, rotate: 8 }}
+    whileTap={{ scale: 0.9 }}
+  >
+    <svg
+      width="21"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM3.555 20.452h3.564V9H3.555v11.452Z" />
+    </svg>
+  </motion.a>
+
+  {/* YOUTUBE */}
+  <motion.a
+    href="https://www.youtube.com/@RajatMusicVerse"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="YouTube"
+    title="YouTube"
+    className="social-icon youtube-icon"
+    whileHover={{ scale: 1.2, rotate: 8 }}
+    whileTap={{ scale: 0.9 }}
+  >
+    <svg
+      width="23"
+      height="23"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+    </svg>
+  </motion.a>
+
+</div>
       </footer>
     </div>
   );
